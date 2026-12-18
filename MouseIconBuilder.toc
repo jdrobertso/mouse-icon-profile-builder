@@ -2,7 +2,7 @@
 ## Title: Mouse Icon Profile Builder
 ## Notes: Link an icon to any mouse button or key; it shows wherever that key is bound on your action, pet and stance bars. /mib
 ## Author: Jeremy Robertson
-## Version: 1.0.0
+## Version: 1.0.1
 ## SavedVariables: MouseIconBuilderDB
 ## AddonCompartmentFunc: MouseIconBuilder_Toggle
 ## IconTexture: Interface\AddOns\MouseIconBuilder\media\raton\boton5

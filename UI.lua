@@ -151,7 +151,7 @@ local IGNORE = {
 local MOUSE = { LeftButton = "BUTTON1", RightButton = "BUTTON2", MiddleButton = "BUTTON3" }
 
 local function StopCapture()
-	if frame and frame.capture:IsShown() then
+	if frame and frame.capture and frame.capture:IsShown() then
 		frame.capture:EnableKeyboard(false)
 		frame.capture:Hide()
 	end
@@ -214,7 +214,7 @@ local function Build()
 	frame = f
 	f:SetSize(640, 480)
 	f:SetPoint("CENTER")
-	f:SetFrameStrata("DIALOG")
+	f:SetFrameStrata("FULLSCREEN_DIALOG") -- above the game's Options window when opened from there
 	f:SetMovable(true)
 	f:SetClampedToScreen(true)
 	f:EnableMouse(true)
@@ -490,12 +490,50 @@ local function Build()
 	f.status:SetJustifyH("RIGHT")
 end
 
-function MouseIconBuilder_Toggle()
+function ns.ShowBuilder()
 	if not frame then
 		Build()
 	end
-	frame:SetShown(not frame:IsShown())
+	frame:Show()
 end
+
+function MouseIconBuilder_Toggle()
+	if frame and frame:IsShown() then
+		frame:Hide()
+	else
+		ns.ShowBuilder()
+	end
+end
+
+---------------------------------------------------------------------------------------------------
+-- Entry in Options > AddOns
+---------------------------------------------------------------------------------------------------
+local function RegisterSettings()
+	local panel = CreateFrame("Frame")
+	panel.name = "Mouse Icon Profile Builder"
+	local title = panel:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
+	title:SetPoint("TOPLEFT", 16, -16)
+	title:SetText("Mouse Icon Profile Builder")
+	local desc = panel:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
+	desc:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 0, -10)
+	desc:SetWidth(560)
+	desc:SetJustifyH("LEFT")
+	desc:SetText("Link an icon to any mouse button or key. Wherever that key is bound on your action, pet or "
+		.. "stance bars, the keybind text is replaced by the icon.\n\nYou can also open the builder by typing /mib.")
+	local open = CreateFrame("Button", nil, panel, "UIPanelButtonTemplate")
+	open:SetSize(200, 26)
+	open:SetPoint("TOPLEFT", desc, "BOTTOMLEFT", 0, -16)
+	open:SetText("Open the builder")
+	open:SetScript("OnClick", ns.ShowBuilder)
+
+	if Settings and Settings.RegisterCanvasLayoutCategory and Settings.RegisterAddOnCategory then
+		local category = Settings.RegisterCanvasLayoutCategory(panel, panel.name)
+		Settings.RegisterAddOnCategory(category)
+	elseif InterfaceOptions_AddCategory then
+		InterfaceOptions_AddCategory(panel)
+	end
+end
+RegisterSettings()
 
 SLASH_MOUSEICONBUILDER1 = "/mib"
 SLASH_MOUSEICONBUILDER2 = "/mouseicons"
