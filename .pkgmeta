@@ -1,0 +1,5 @@
+package-as: MouseIconBuilder
+
+ignore:
+  - README.md
+  - .github
