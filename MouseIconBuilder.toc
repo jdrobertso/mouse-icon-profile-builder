@@ -6,6 +6,7 @@
 ## SavedVariables: MouseIconBuilderDB
 ## AddonCompartmentFunc: MouseIconBuilder_Toggle
 ## IconTexture: Interface\AddOns\MouseIconBuilder\media\raton\boton5
+## X-Curse-Project-ID: 1883514
 
 Core.lua
 Library.lua
